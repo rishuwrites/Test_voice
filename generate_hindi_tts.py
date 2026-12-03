@@ -9,7 +9,7 @@ from TTS.api import TTS
 # Auto-accept Coqui CPML license in CI environments
 os.environ["COQUI_TOS_AGREED"] = "1"
 
-def split_hindi_sentences(text, max_chars=220):
+def split_hindi_sentences(text, max_chars=22000):
     # Split on Hindi poorna viram (।), question mark, exclamation, or newlines
     raw_sentences = re.split(r'(?<=[।?!\n])\s+', text.strip())
     chunks = []
