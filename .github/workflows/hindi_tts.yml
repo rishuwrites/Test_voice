@@ -1,0 +1,53 @@
+name: Generate 1+ Min Hindi Cloned Audio
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "script.txt"
+      - "sample_hindi.wav"
+
+jobs:
+  build-hindi-audio:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 2. Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 3. Cache pip & XTTS-v2 model weights (~1.8 GB)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.local/share/tts
+          key: ${{ runner.os }}-xtts-v2-hindi-v1
+
+      - name: 4. Install system & Python dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install --upgrade pip
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install coqui-tts "transformers>=4.45,<5" pydub
+
+      - name: 5. Generate 1+ min Hindi cloned audio
+        run: |
+          python generate_hindi_tts.py script.txt sample_hindi.wav final_hindi_audio.wav
+
+      - name: 6. Use the generated audio in the SAME workflow
+        run: |
+          ls -lh final_hindi_audio.wav
+          ffprobe -i final_hindi_audio.wav -show_entries format=duration -v quiet -of csv="p=0"
+          # Example: Combine with an image/video right here using ffmpeg:
+          # ffmpeg -loop 1 -i background.jpg -i final_hindi_audio.wav -c:v libx264 -tune stillimage -c:a aac -shortest output_video.mp4
+
+      - name: 7. Save output artifact (optional)
+        uses: actions/upload-artifact@v4
+        with:
+          name: hindi-cloned-audio
+          path: final_hindi_audio.wav
