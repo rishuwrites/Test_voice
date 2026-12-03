@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - "script.txt"
-      - "sample_hindi.wav"
+      - "ramlala-tambu-mein-the-short-gj-3-dse.wav"
 
 jobs:
   build-hindi-audio:
@@ -37,7 +37,7 @@ jobs:
 
       - name: 5. Generate 1+ min Hindi cloned audio
         run: |
-          python generate_hindi_tts.py script.txt sample_hindi.wav final_hindi_audio.wav
+          python generate_hindi_tts.py script.txt ramlala-tambu-mein-the-short-gj-3-dse.wav final_hindi_audio.wav
 
       - name: 6. Use the generated audio in the SAME workflow
         run: |
