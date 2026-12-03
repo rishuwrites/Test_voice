@@ -36,7 +36,7 @@ def split_hindi_sentences(text, max_chars=220):
 
 def main():
     script_path = sys.argv[1] if len(sys.argv) > 1 else "script.txt"
-    speaker_wav = sys.argv[2] if len(sys.argv) > 2 else "sample_hindi.wav"
+    speaker_wav = sys.argv[2] if len(sys.argv) > 2 else "ramlala-tambu-mein-the-short-gj-3-dse.wav"
     output_wav = sys.argv[3] if len(sys.argv) > 3 else "final_hindi_audio.wav"
 
     with open(script_path, "r", encoding="utf-8") as f:
