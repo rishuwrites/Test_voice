@@ -26,14 +26,14 @@ jobs:
           path: |
             ~/.cache/pip
             ~/.local/share/tts
-          key: ${{ runner.os }}-xtts-v2-hindi-v1
+          key: ${{ runner.os }}-xtts-v2-hindi-v2
 
       - name: 4. Install system & Python dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           pip install --upgrade pip
           pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install coqui-tts "transformers>=4.45,<5" pydub
+          pip install coqui-tts "transformers>=4.45,<5" pydub six setuptools
 
       - name: 5. Generate 1+ min Hindi cloned audio
         run: |
